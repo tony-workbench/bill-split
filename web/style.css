@@ -1,0 +1,122 @@
+:root {
+  --bg: #0b0d10; --panel: #14171c; --panel-2: #1b1f26; --line: #2a2f37;
+  --ink: #ecebe6; --quiet: #8b909a; --ok: #2dd4bf; --ok-deep: #0f3d38; --bad: #f87171; --bad-deep: #3b1717;
+  --r: 16px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 18px/1.4 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+button { font: inherit; cursor: pointer; color: inherit; }
+img { display: block; }
+code, pre { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+.top { display: flex; justify-content: space-between; align-items: center; max-width: 1240px; margin: 0 auto; padding: 10px 24px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; }
+.logo { width: 40px; height: 40px; border-radius: 10px; object-fit: cover; }
+.top-link { color: var(--ink); text-decoration: none; font-size: 15px; border: 1px solid var(--line); padding: 8px 16px; border-radius: 99px; }
+.top-link:hover { border-color: var(--ok); }
+
+main { max-width: 1240px; margin: 0 auto; padding: 0 24px 80px; }
+.headline { margin: 0 0 16px; text-align: center; font-size: clamp(28px, 3.9vw, 46px); line-height: 1.06; letter-spacing: -0.035em; font-weight: 800; }
+.headline em { font-style: normal; color: var(--ok); }
+
+/* ---- stage: the receipt on the left, the people on the right ---- */
+.stage { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 40px; align-items: center; min-height: 440px; }
+.receipt { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.paper { position: relative; overflow: hidden; border-radius: 12px; box-shadow: 0 18px 50px -18px #000; background: #ddd; transition: opacity .3s; }
+.paper > img { position: absolute; max-width: none; }
+.mark { position: absolute; border-radius: 6px; border: 2px solid transparent; transition: all .35s; }
+.mark.on { border-color: var(--ok); background: rgba(45, 212, 191, .16); }
+.mark.bad { border-color: var(--bad); background: rgba(248, 113, 113, .2); }
+.said { align-self: stretch; background: #2b3040; padding: 9px 15px; border-radius: 18px 18px 4px 18px; font-size: 17px; min-height: 2.6em; }
+.said .mem { display: block; margin-top: 6px; font-size: 14px; color: var(--ok); font-weight: 600; }
+
+.people { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 16px; align-self: center; }
+.person { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 14px; display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 280px; justify-content: center; transition: border-color .4s; }
+.person .av { width: 96px; height: 96px; border-radius: 50%; }
+.person .nm { font-size: 18px; font-weight: 700; color: var(--quiet); }
+.person .amt { font-size: 50px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; min-height: 50px; }
+.person .amt.small { font-size: 30px; color: var(--quiet); }
+.person .items { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; align-items: center; width: 100%; }
+.chip { display: inline-flex; gap: 6px; align-items: baseline; background: var(--panel-2); border: 1px solid var(--line); border-radius: 99px; padding: 4px 12px; font-size: 15px; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.chip b { color: var(--ok); font-weight: 700; }
+.chip.fly { position: fixed; z-index: 10; pointer-events: none; border-color: var(--ok); box-shadow: 0 6px 22px -6px var(--ok); }
+.chip.extra { color: var(--quiet); border-style: dashed; }
+.stage[data-step="3"] .person, .stage[data-step="4"] .person { border-color: #1d6b62; }
+.flag { background: var(--panel); border: 1px solid #6b2a2a; border-radius: var(--r); padding: 22px 26px; display: flex; flex-direction: column; gap: 12px; }
+.flag .math { font-size: 24px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+.flag .neq { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.flag .neq s { color: var(--bad); text-decoration-thickness: 4px; }
+.flag .neq span { color: var(--bad); }
+.flag .ask { font-size: 19px; }
+.flag .then { border-top: 1px solid var(--line); padding-top: 12px; font-size: 17px; color: var(--quiet); }
+.flag .then b { color: var(--ok); font-size: 22px; }
+
+/* ---- the check under the stage ---- */
+.sum { min-height: 64px; margin: 16px auto 0; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; text-align: center; }
+.sum .eq { display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px; border-radius: 99px; border: 1px solid #1d6b62; background: var(--ok-deep);
+  color: var(--ok); font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; animation: pop .35s ease-out; }
+.sum .eq.bad { border-color: #6b2a2a; background: var(--bad-deep); color: var(--bad); }
+.sum .tick { width: 34px; height: 34px; border-radius: 50%; background: var(--ok); color: #04201c; display: grid; place-items: center; font-size: 22px; }
+.sum .eq.bad .tick { background: var(--bad); color: #2a0b0b; }
+.sum .how { color: var(--quiet); font-size: 16px; font-weight: 500; }
+.sum .proof { font-size: 17px; font-weight: 700; color: var(--ink); }
+.sum .proof b { color: var(--ok); }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.rail { display: flex; justify-content: center; gap: 8px; margin: 12px auto 0; flex-wrap: wrap; }
+.rail button { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 9px 18px; color: var(--quiet); font-size: 17px; font-weight: 600; }
+.rail button[aria-current="true"] { color: #04201c; background: var(--ok); border-color: var(--ok); }
+.rail button:hover { color: var(--ink); border-color: var(--ok); }
+.rail button[aria-current="true"]:hover { color: #04201c; }
+
+.below { margin: 70px auto 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; max-width: 760px; }
+.use { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; min-width: 0; }
+.use h2 { margin: 0 0 10px; font-size: 20px; }
+.use pre { margin: 0 0 10px; padding: 12px; background: var(--bg); border-radius: 10px; overflow-x: auto; color: #cfd3da; }
+.use p { margin: 0; color: var(--quiet); font-size: 15px; }
+.use code { word-break: break-all; color: var(--ink); }
+.run { color: var(--quiet); font-size: 15px; }
+.run summary { cursor: pointer; }
+.run li { margin: 10px 0; }
+.run b { color: var(--ink); }
+.credit { color: var(--quiet); font-size: 13px; margin: 0; }
+
+@media (max-width: 900px) {
+  main { padding: 0 14px 60px; }
+  .top { padding: 10px 16px; }
+  .headline { font-size: 27px; margin: 2px 0 12px; }
+  .stage { grid-template-columns: minmax(0, 1fr); gap: 12px; min-height: 0; }
+  .said { font-size: 15px; min-height: 0; }
+  .people { gap: 8px; }
+  .person { min-height: 0; padding: 10px 6px; gap: 3px; }
+  .person .av { width: 56px; height: 56px; }
+  .person .nm { font-size: 15px; }
+  .person .amt { font-size: 25px; min-height: 26px; }
+  .person .amt.small { font-size: 19px; }
+  .person .items { display: none; }
+  .flag { padding: 14px; gap: 8px; }
+  .flag .math { font-size: 16px; }
+  .flag .neq { font-size: 30px; }
+  .flag .ask { font-size: 15px; }
+  .sum { margin-top: 10px; gap: 8px; }
+  .sum .eq { font-size: 18px; padding: 8px 14px; gap: 8px; flex-wrap: wrap; justify-content: center; border-radius: 18px; }
+  .sum .tick { width: 26px; height: 26px; font-size: 16px; }
+  .sum .how, .sum .proof { font-size: 14px; width: 100%; }
+  .rail button { padding: 7px 12px; font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* code wraps instead of running out of its box */
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.headline { text-wrap: balance; }
+
+/* On a phone the steps stay at the bottom of the screen, in reach at every scroll position. */
+@media (max-width: 900px) {
+  .rail { position: sticky; bottom: 0; z-index: 5; flex-wrap: nowrap; overflow-x: auto; justify-content: safe center;
+    margin: 10px -14px 0; padding: 10px 14px max(10px, env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); scrollbar-width: none; }
+  .rail button { flex: none; min-height: 44px; white-space: nowrap; }
+  .headline { font-size: 25px; }
+}

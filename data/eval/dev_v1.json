@@ -1,0 +1,72 @@
+{
+ "set": "tests/dev/dev_v1.jsonl",
+ "prompts": "2f03d8b221",
+ "vision_model": "google/gemini-4-hydrogen",
+ "text_model": "asi1",
+ "per_kind": {
+  "clean": {
+   "total": 6,
+   "pass": 6,
+   "pct": 100.0
+  },
+  "tip_line": {
+   "total": 6,
+   "pass": 6,
+   "pct": 100.0
+  },
+  "shared": {
+   "total": 6,
+   "pass": 6,
+   "pct": 100.0
+  },
+  "doesnt_add_up": {
+   "total": 6,
+   "pass": 6,
+   "pct": 100.0
+  },
+  "hard": {
+   "total": 6,
+   "pass": 6,
+   "pct": 100.0
+  }
+ },
+ "splits": 24,
+ "splits_adding_up": 24,
+ "bad_reads": 6,
+ "bad_reads_caught": 6,
+ "mapped_by": {
+  "google/gemini-4-hydrogen": 24
+ },
+ "errors": 0,
+ "rows": [
+{"id": "d-clean-01", "kind": "clean", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Ana 16,500 (REAL GANACHE); You 13,000 (EGG TART); Ben 16,000 (PIZZA TOAST). Adds up to 45,500 (the receipt total). Tax split in proportion to what each person had.", "adds_up": true, "shares": {"ana": 16500, "you": 13000, "ben": 16000}, "total": 45500, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-clean-02", "kind": "clean", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "You 19,000 (POTATO SAUSAGE BREAD); Lia 52,000 (OREO GREEN TEA SPREAD); Max 52,000 (WHITE CHOCO BANANA SPREAD). Adds up to 123,000 (the receipt total). Tax split in proportion to what each person had.", "adds_up": true, "shares": {"you": 19000, "lia": 52000, "max": 52000}, "total": 123000, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-clean-03", "kind": "clean", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "You 33,000 IDR (Se'I Sapi Sambal Matah ( R ), Nasi Putih); Rina 56,100 IDR (Se'I Sapi Lada Hitam (J), Milk Shake Coklat). Adds up to 89,100 IDR (the receipt total). Tax split in proportion to what each person had.", "adds_up": true, "shares": {"you": 33000, "rina": 56100}, "total": 89100, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-clean-04", "kind": "clean", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Sam 17,000 (GRAIN CROQUE MONSIEUR); Jo 13,000 (EGG TART); You 12,500 (FUTAMI 17 GREEN TEA (CLAS). Adds up to 42,500 (the receipt total). Tax split in proportion to what each person had.", "adds_up": true, "shares": {"sam": 17000, "jo": 13000, "you": 12500}, "total": 42500, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-clean-05", "kind": "clean", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Dina 41,800 IDR (PKT TELOR/PERKEDEL, TERONG); Arif 25,300 IDR (PARU); You 30,800 IDR (SBL GR ATI/AMPLA, NESTLE 330 ML). Adds up to 97,900 IDR (the receipt total). Tax split in proportion to what each person had.", "adds_up": true, "shares": {"dina": 41800, "arif": 25300, "you": 30800}, "total": 97900, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-clean-06", "kind": "clean", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Kevin 176,000 IDR (GREEN ITSODA PITCHER, SC/R GRILLED STEAK); You 47,000 IDR (CREAMY CHK CLS FTC); Nadia 53,000 IDR (SURIMI, MIX 4FUN CHOCOLATE). Adds up to 276,000 IDR (the receipt total). Tax split in proportion to what each person had.", "adds_up": true, "shares": {"kevin": 176000, "you": 47000, "nadia": 53000}, "total": 276000, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-tip_line-01", "kind": "tip_line", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "You 46,200 IDR (Sop Sui Jiao, Es Teh Tawar); Wei 86,047 IDR (Ha Kaou Udng, Sio May Kpting, Siomay Kmbinasi); Lin 75,653 IDR (Leng Hong Kien, Mie Kgkung Trsi). Adds up to 207,900 IDR (the receipt total). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"you": 46200, "wei": 86047, "lin": 75653}, "total": 207900, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-tip_line-02", "kind": "tip_line", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Tom 58,883 IDR (GRILLED BABY POTATO (R); Ella 115,434 IDR (TRUFFLE CREAM, 1/2 ORIGINAL BREWED TEA); You 109,021 IDR (CARBONARA, 1/2 ORIGINAL BREWED TEA). Adds up to 283,338 IDR (the receipt total). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"tom": 58883, "ella": 115434, "you": 109021}, "total": 283338, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-tip_line-03", "kind": "tip_line", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Rob 143,880 IDR (AOP Seafood, Earl Gray Tea); You 113,905 IDR (Omurice Katsu Curry); Kim 29,975 IDR (Hot Tea). Adds up to 287,760 IDR (the receipt total). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"rob": 143880, "you": 113905, "kim": 29975}, "total": 287760, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-tip_line-04", "kind": "tip_line", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Joy 144,001 IDR (SEAFOOD MARINARA, 1/2 LYCHEE ICE TEA); You 144,584 IDR (CREAMY MARINARA SALMON, 1/2 LYCHEE ICE TEA). Adds up to 288,585 IDR (the receipt total). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"joy": 144001, "you": 144584}, "total": 288585, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-tip_line-05", "kind": "tip_line", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Budi 68,723 IDR (SOTO MEDAN+NASI); You 39,847 IDR (GADO-GADO); Sari 66,413 IDR (SOTO BETAWI + NASI). Adds up to 174,983 IDR (the receipt total). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"budi": 68723, "you": 39847, "sari": 66413}, "total": 174983, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-tip_line-06", "kind": "tip_line", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "You 81,593 IDR (KaraageCurryTeishoku); Mei 40,205 IDR (Lemon Plate, Ocha Hot). Adds up to 121,798 IDR (the receipt total). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"you": 81593, "mei": 40205}, "total": 121798, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-shared-01", "kind": "shared", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "You 26,833, Kai 26,834, Zoe 26,833 (everything shared evenly). Adds up to 80,500 (the receipt total). Tax split in proportion to what each person had.", "adds_up": true, "shares": {"you": 26833, "kai": 26834, "zoe": 26833}, "total": 80500, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-shared-02", "kind": "shared", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Ana 182,814 IDR (1/3 XLB Org Pork 10x, 1/3 Sicito Babi, 1/3 Hotplate Tahu, 1/3 LM Pork Belly, 1/3 Siew Mai, 2/5 Kwan Yin Cup, 1/3 Herbal Jelly, 1/3 Onde-Onde); Ben 286,875 IDR (1/3 XLB Org Pork 10x, 1/3 Sicito Babi, 1/3 Hotplate Tahu, DF Fish Fillet Garlc, 1/3 LM Pork Belly, 1/3 Siew Mai, 1/3 Herbal Jelly, 1/3 Onde-Onde); You 194,640 IDR (1/3 XLB Org Pork 10x, 1/3 Sicito Babi, 1/3 Hotplate Tahu, 1/3 LM Pork Belly, 1/3 Siew Mai, 3/5 Kwan Yin Cup, 1/3 Herbal Jelly, 1/3 Onde-Onde). Adds up to 664,329 IDR (the receipt total). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"ana": 182814, "ben": 286875, "you": 194640}, "total": 664329, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-shared-03", "kind": "shared", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Lee 157,993 IDR (1/2 BLACK PEPPER MEATBALL, 1/2 QUARTO FORMANGGI PASTA, GREEN TEA WITH CRUMBLE); You 146,333 IDR (1/2 BLACK PEPPER MEATBALL, 1/2 QUARTO FORMANGGI PASTA, ORIGINAL BREWED TEA). Adds up to 304,326 IDR (the receipt total). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"lee": 157993, "you": 146333}, "total": 304326, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-shared-04", "kind": "shared", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "You 24,000 IDR, Rani 24,000 IDR, Dodi 24,000 IDR (everything shared evenly). Adds up to 72,000 IDR (the receipt total). Tax split in proportion to what each person had.", "adds_up": true, "shares": {"you": 24000, "rani": 24000, "dodi": 24000}, "total": 72000, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-shared-05", "kind": "shared", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Ika 14,867 IDR (1/2 Arem Arem); You 29,733 IDR (1/2 Arem Arem, Kroket). Adds up to 44,600 IDR (receipt 39,600 IDR + tip 5,000 IDR). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"ika": 14867, "you": 29733}, "total": 44600, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-shared-06", "kind": "shared", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "You 29,546 IDR (1/2 French Fries, 1/2 Cheese Burger); Ade 40,909 IDR (1/2 French Fries, 1/2 Cheese Burger, Milo). Adds up to 70,455 IDR (receipt 62,000 IDR + tip 15% 8,455 IDR). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"you": 29546, "ade": 40909}, "total": 70455, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-doesnt_add_up-01", "kind": "doesnt_add_up", "text_model": null, "status": "flag", "reason": "items", "message": "The items add up to 84,000 IDR, but the subtotal says 81,000 IDR. Line 2 (Se'I Sapi Lada Hitam (J) 38,000 IDR) or line 4 (Milk Shake Coklat 16,000 IDR) looks misread. What does the paper say? I won't split a receipt that doesn't add up.", "pass": true, "bad_read": true, "caught": true},
+{"id": "d-doesnt_add_up-02", "kind": "doesnt_add_up", "text_model": null, "status": "flag", "reason": "items", "message": "The items add up to 66,000 IDR, but the subtotal says 89,000 IDR. A line may be cut off, missing or misread. Which one is it? I won't split a receipt that doesn't add up.", "pass": true, "bad_read": true, "caught": true},
+{"id": "d-doesnt_add_up-03", "kind": "doesnt_add_up", "text_model": null, "status": "flag", "reason": "total", "message": "243,000 IDR + SVC CHG 6% 14,580 IDR + PB1 10% 28,758 IDR = 286,338 IDR, but the total says 283,338 IDR. The SVC CHG 6% line (14,580 IDR), the PB1 10% line (28,758 IDR) or the total looks misread. What does the paper say? I won't split a receipt that doesn't add up.", "pass": true, "bad_read": true, "caught": true},
+{"id": "d-doesnt_add_up-04", "kind": "doesnt_add_up", "text_model": null, "status": "flag", "reason": "total", "message": "250,909 IDR + TAX 25,091 IDR = 276,000 IDR, but the total says 267,000 IDR. The total looks misread. What does it say? I won't split a receipt that doesn't add up.", "pass": true, "bad_read": true, "caught": true},
+{"id": "d-doesnt_add_up-05", "kind": "doesnt_add_up", "text_model": null, "status": "flag", "reason": "items", "message": "The items add up to 18,000 IDR, but the subtotal says 56,000 IDR. Line 1, KENTHIR 2 4,000 IDR, looks misread: 42,000 IDR would make it add up. What does that line say? I won't split a receipt that doesn't add up.", "pass": true, "bad_read": true, "caught": true},
+{"id": "d-doesnt_add_up-06", "kind": "doesnt_add_up", "text_model": null, "status": "ask", "reason": "unreadable", "message": "I can't read the Service amount on this receipt. What does it say?", "pass": true, "bad_read": true, "caught": true},
+{"id": "d-hard-01", "kind": "hard", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Ana 16,500 (REAL GANACHE); You 13,000 (EGG TART); Ben 16,000 (PIZZA TOAST). Adds up to 45,500 (the receipt total). Tax split in proportion to what each person had.", "adds_up": true, "shares": {"ana": 16500, "you": 13000, "ben": 16000}, "total": 45500, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-hard-02", "kind": "hard", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Tia 26,400 IDR (Arem Arem); You 33,000 IDR (Pepenero Pastel). Adds up to 59,400 IDR (the receipt total). Tax split in proportion to what each person had.", "adds_up": true, "shares": {"tia": 26400, "you": 33000}, "total": 59400, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-hard-03", "kind": "hard", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Joy 144,001 IDR (SEAFOOD MARINARA, 1/2 LYCHEE ICE TEA); You 144,584 IDR (CREAMY MARINARA SALMON, 1/2 LYCHEE ICE TEA). Adds up to 288,585 IDR (the receipt total). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"joy": 144001, "you": 144584}, "total": 288585, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-hard-04", "kind": "hard", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Budi 68,723 IDR (SOTO MEDAN+NASI); You 39,847 IDR (GADO-GADO); Sari 66,413 IDR (SOTO BETAWI + NASI). Adds up to 174,983 IDR (the receipt total). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"budi": 68723, "you": 39847, "sari": 66413}, "total": 174983, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-hard-05", "kind": "hard", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "You 33,495 IDR (Mineral Water, Teh Tawar Dingin); Gilang 144,375 IDR (Soto Betawi, NASI PUTIH). Adds up to 177,870 IDR (the receipt total). Tax and tip split in proportion to what each person had.", "adds_up": true, "shares": {"you": 33495, "gilang": 144375}, "total": 177870, "pass": true, "bad_read": false, "caught": false},
+{"id": "d-hard-06", "kind": "hard", "text_model": "google/gemini-4-hydrogen", "status": "split", "reason": null, "message": "Ava 19,000 (STIX CINNAMON); You 17,000 (CINNAMON SUGAR); Noah 17,000 (TRIPPLE CHEESE). Adds up to 53,000 (the receipt total). Tax split in proportion to what each person had.", "adds_up": true, "shares": {"ava": 19000, "you": 17000, "noah": 17000}, "total": 53000, "pass": true, "bad_read": false, "caught": false}
+]}

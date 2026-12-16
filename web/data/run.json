@@ -1,0 +1,450 @@
+{
+ "vision_model": "google/gemini-4-hydrogen",
+ "text_model": "asi1",
+ "agents": {
+  "agent1q064shc7jfprxcuufkjh7u57n7ck4manqnkfufd2wvshfa33qc4mv4up7ds": "Agent Memory",
+  "agent1qf6uf0sktagg2x56cy7s56ztlz2e7ypq03hnz68rt67eq4fu6vnuusx450v": "Bill Split"
+ },
+ "steps": [
+  {
+   "id": "first",
+   "photo": "loro-di-napoli.jpg",
+   "user_says": "Ana had the meatballs, Ben and I split the margherita, the tiramisu was mine. I always split with Ana and Ben, and we always tip 20%.",
+   "reply": "Got it, from now on: you split with Ana and Ben; your tip is 20%. Ana $18.10 (Polpette della Nonna); Ben $14.22 (1/2 Margherita); You $29.73 (1/2 Margherita, Tiramisu). Adds up to $62.05 (receipt $52.45 + your usual tip 20% $9.60). Tax and tip split in proportion to what each person had.",
+   "result": {
+    "status": "split",
+    "reason": null,
+    "currency": "USD",
+    "decimals": 2,
+    "lines": [
+     {
+      "item": "Polpette della Nonna",
+      "price": "14.00",
+      "who": {
+       "ana": "1"
+      }
+     },
+     {
+      "item": "Margherita",
+      "price": "22.00",
+      "who": {
+       "ben": "1/2",
+       "you": "1/2"
+      }
+     },
+     {
+      "item": "Tiramisu",
+      "price": "12.00",
+      "who": {
+       "you": "1"
+      }
+     }
+    ],
+    "receipt_total": 5245,
+    "tip": 960,
+    "tip_note": "your usual tip 20%",
+    "total": 6205,
+    "shares": [
+     {
+      "person": "ana",
+      "amount": 1810,
+      "shown": "$18.10"
+     },
+     {
+      "person": "ben",
+      "amount": 1422,
+      "shown": "$14.22"
+     },
+     {
+      "person": "you",
+      "amount": 2973,
+      "shown": "$29.73"
+     }
+    ],
+    "check": null,
+    "sums": null,
+    "remembered": {}
+   },
+   "seconds": 40.5
+  },
+  {
+   "id": "next_time",
+   "photo": "taqueria-maria.jpg",
+   "user_says": "Usual crew, split it all evenly.",
+   "reply": "You $12.14, Ana $12.14, Ben $12.14 (everything shared evenly). Adds up to $36.42 (receipt $30.72 + your usual tip 20% $5.70). Tax and tip split in proportion to what each person had.",
+   "result": {
+    "status": "split",
+    "reason": null,
+    "currency": "USD",
+    "decimals": 2,
+    "lines": [
+     {
+      "item": "Taco Dinner Combo",
+      "price": "17.00",
+      "who": {
+       "you": "1/3",
+       "ana": "1/3",
+       "ben": "1/3"
+      }
+     },
+     {
+      "item": "TACO de Camaron",
+      "price": "4.50",
+      "who": {
+       "you": "1/3",
+       "ana": "1/3",
+       "ben": "1/3"
+      }
+     },
+     {
+      "item": "Imported Beer",
+      "price": "7.00",
+      "who": {
+       "you": "1/3",
+       "ana": "1/3",
+       "ben": "1/3"
+      }
+     }
+    ],
+    "receipt_total": 3072,
+    "tip": 570,
+    "tip_note": "your usual tip 20%",
+    "total": 3642,
+    "shares": [
+     {
+      "person": "you",
+      "amount": 1214,
+      "shown": "$12.14"
+     },
+     {
+      "person": "ana",
+      "amount": 1214,
+      "shown": "$12.14"
+     },
+     {
+      "person": "ben",
+      "amount": 1214,
+      "shown": "$12.14"
+     }
+    ],
+    "check": null,
+    "sums": null,
+    "remembered": {
+     "split_with": "Ana and Ben",
+     "usual_tip": "20%"
+    }
+   },
+   "seconds": 13.3
+  },
+  {
+   "id": "bad_read",
+   "photo": "boulevard.jpg",
+   "user_says": "Ken and I split everything.",
+   "reply": "$230.25 + Tax $19.57 = $249.82, but the total says $249.32. The Tax line ($19.57) or the total looks misread. What does the paper say? I won't split a receipt that doesn't add up.",
+   "result": {
+    "status": "flag",
+    "reason": "total",
+    "currency": "USD",
+    "decimals": 2,
+    "lines": [
+     {
+      "item": "HENDRIKS",
+      "price": "8.00",
+      "who": {}
+     },
+     {
+      "item": "BOURBON MANHATN",
+      "price": "8.75",
+      "who": {}
+     },
+     {
+      "item": "D SOUP",
+      "price": "13.75",
+      "who": {}
+     },
+     {
+      "item": "D ABALONE",
+      "price": "19.50",
+      "who": {}
+     },
+     {
+      "item": "D LOBSTER LINGUI",
+      "price": "18.75",
+      "who": {}
+     },
+     {
+      "item": "D SHORTRIB",
+      "price": "17.50",
+      "who": {}
+     },
+     {
+      "item": "D SWEETBREADS",
+      "price": "17.25",
+      "who": {}
+     },
+     {
+      "item": "D LAMB",
+      "price": "32.00",
+      "who": {}
+     },
+     {
+      "item": "D PORK",
+      "price": "31.00",
+      "who": {}
+     },
+     {
+      "item": "1/2 GL-3 SAINTS PN",
+      "price": "5.50",
+      "who": {}
+     },
+     {
+      "item": "1/2 GL SAUV BLANC",
+      "price": "4.25",
+      "who": {}
+     },
+     {
+      "item": "1/2 GL-BAROLO",
+      "price": "9.75",
+      "who": {}
+     },
+     {
+      "item": "1/2 G- UNTI SYRAH",
+      "price": "5.50",
+      "who": {}
+     },
+     {
+      "item": "POTRERO",
+      "price": "10.50",
+      "who": {}
+     },
+     {
+      "item": "G-CASTELNAU",
+      "price": "9.00",
+      "who": {}
+     },
+     {
+      "item": "D BANANAS FOSTER",
+      "price": "9.50",
+      "who": {}
+     },
+     {
+      "item": "D TRIO",
+      "price": "9.75",
+      "who": {}
+     }
+    ],
+    "receipt_total": null,
+    "tip": null,
+    "tip_note": null,
+    "total": null,
+    "shares": [],
+    "check": {
+     "ok": false,
+     "where": "total",
+     "gap": -50,
+     "suspect": null,
+     "either": [
+      [
+       "charge",
+       0
+      ],
+      [
+       "total",
+       0
+      ]
+     ]
+    },
+    "sums": {
+     "items": 23025,
+     "subtotal": 23025,
+     "charges": [
+      [
+       "Tax",
+       1957
+      ]
+     ],
+     "total": 24932,
+     "adds_to": 24982
+    },
+    "remembered": {
+     "split_with": "Ana and Ben",
+     "usual_tip": "20%"
+    }
+   },
+   "seconds": 38.3
+  },
+  {
+   "id": "fixed",
+   "photo": null,
+   "user_says": "The card slip says 249.82, so that is the total.",
+   "reply": "You $147.93, Ken $147.94 (everything shared evenly). Adds up to $295.87 (receipt $249.82 + your usual tip 20% $46.05). Tax and tip split in proportion to what each person had.",
+   "result": {
+    "status": "split",
+    "reason": null,
+    "currency": "USD",
+    "decimals": 2,
+    "lines": [
+     {
+      "item": "HENDRIKS",
+      "price": "8.00",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "BOURBON MANHATN",
+      "price": "8.75",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "D SOUP",
+      "price": "13.75",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "D ABALONE",
+      "price": "19.50",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "D LOBSTER LINGUI",
+      "price": "18.75",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "D SHORTRIB",
+      "price": "17.50",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "D SWEETBREADS",
+      "price": "17.25",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "D LAMB",
+      "price": "32.00",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "D PORK",
+      "price": "31.00",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "1/2 GL-3 SAINTS PN",
+      "price": "5.50",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "1/2 GL SAUV BLANC",
+      "price": "4.25",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "1/2 GL-BAROLO",
+      "price": "9.75",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "1/2 G- UNTI SYRAH",
+      "price": "5.50",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "POTRERO",
+      "price": "10.50",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "G-CASTELNAU",
+      "price": "9.00",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "D BANANAS FOSTER",
+      "price": "9.50",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     },
+     {
+      "item": "D TRIO",
+      "price": "9.75",
+      "who": {
+       "you": "1/2",
+       "ken": "1/2"
+      }
+     }
+    ],
+    "receipt_total": 24982,
+    "tip": 4605,
+    "tip_note": "your usual tip 20%",
+    "total": 29587,
+    "shares": [
+     {
+      "person": "you",
+      "amount": 14793,
+      "shown": "$147.93"
+     },
+     {
+      "person": "ken",
+      "amount": 14794,
+      "shown": "$147.94"
+     }
+    ],
+    "check": null,
+    "sums": null,
+    "remembered": {
+     "split_with": "Ana and Ben",
+     "usual_tip": "20%"
+    }
+   },
+   "seconds": 11.1
+  }
+ ]
+}

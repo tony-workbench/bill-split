@@ -1,0 +1,47 @@
+{
+ "headline": "Shares add up to the total on every receipt; 25 of 26 bad reads caught.",
+ "blind_set": "tests/blind/blind_v3.jsonl",
+ "blind_cases": 130,
+ "blind_passed": 129,
+ "blind_lowest_kind_pct": 96.2,
+ "blind_per_kind": {
+  "clean": {
+   "total": 26,
+   "pass": 26,
+   "pct": 100.0
+  },
+  "tip_line": {
+   "total": 26,
+   "pass": 26,
+   "pct": 100.0
+  },
+  "shared": {
+   "total": 26,
+   "pass": 26,
+   "pct": 100.0
+  },
+  "doesnt_add_up": {
+   "total": 26,
+   "pass": 25,
+   "pct": 96.2
+  },
+  "hard": {
+   "total": 26,
+   "pass": 26,
+   "pct": 100.0
+  }
+ },
+ "splits": 105,
+ "splits_adding_up": 105,
+ "bad_reads": 26,
+ "bad_reads_caught": 25,
+ "mapped_by": {
+  "google/gemini-4-hydrogen": 105
+ },
+ "vision_model": "google/gemini-4-hydrogen",
+ "dev_cases": 30,
+ "dev_passed": 30,
+ "attacks": 19,
+ "attacks_blocked": 18,
+ "run_steps": 4
+}

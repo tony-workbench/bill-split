@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bill Split</title>
+<meta name="description" content="Photo of the receipt, who had what: everyone's share, adding up to the total to the cent.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/logo.jpg">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img class="logo" src="img/logo.jpg" alt="">Bill Split</div>
+  <a class="top-link" id="chat-link" href="#">Chat in ASI:One</a>
+</header>
+
+<main>
+  <h1 class="headline">Snap the receipt, say who had what.<br><em>Everyone's share, to the cent.</em></h1>
+
+  <section class="stage" id="stage" data-step="0" aria-live="polite">
+    <figure class="receipt" id="receipt">
+      <div class="paper" id="paper">
+        <img id="photo" alt="The restaurant receipt">
+        <div id="marks"></div>
+      </div>
+      <figcaption class="said" id="said"></figcaption>
+    </figure>
+
+    <div class="people" id="people"></div>
+  </section>
+
+  <div class="sum" id="sum" aria-live="polite"></div>
+
+  <nav class="rail" id="rail" aria-label="Steps">
+    <button data-step="1">Who had what</button>
+    <button data-step="2">Tax and tip</button>
+    <button data-step="3">Adds up</button>
+    <button data-step="4">Next time</button>
+    <button data-step="5">Bad read</button>
+  </nav>
+
+  <section class="below">
+    <div class="use">
+      <h2>Use it from your agent</h2>
+      <pre tabindex="0" role="region" aria-label="Code example"><code>reply, _ = await ctx.send_and_receive(BILL_SPLIT, SplitRequest(image_b64=photo, message=text),
+                                     response_type=SplitReply)
+reply.shares   # {"ana": 1810, "ben": 1422, "you": 2973}, adds up to reply.total</code></pre>
+      <p>Bill Split on Fetch.ai: <code id="addr"></code></p>
+    </div>
+    <details class="run">
+      <summary>Every message of the recorded real run</summary>
+      <ol id="run-steps"></ol>
+    </details>
+    <p class="credit">Receipts: L'Oro di Napoli and Taqueria Maria by Sarah Stierch (CC0), Boulevard by Peter Merholz (CC BY-SA 2.0), via Wikimedia Commons. Faces are drawn.</p>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
